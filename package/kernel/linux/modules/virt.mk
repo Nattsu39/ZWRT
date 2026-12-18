@@ -132,7 +132,7 @@ $(eval $(call KernelPackage,vhost))
 define KernelPackage/vhost-net
   SUBMENU:=Virtualization
   TITLE:=Host kernel accelerator for virtio-net
-  DEPENDS:=+kmod-tun +kmod-vhost
+  DEPENDS:=+TARGET_zte:kmod-npu-tun +!TARGET_zte:kmod-tun +kmod-vhost
   KCONFIG:=CONFIG_VHOST_NET
   FILES:=$(LINUX_DIR)/drivers/vhost/vhost_net.ko
   AUTOLOAD:=$(call AutoProbe,vhost_net)
